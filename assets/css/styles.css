@@ -1,0 +1,618 @@
+/* =============================================================================
+   VARIABLES GLOBALES (design tokens)
+   Las variables CSS (custom properties) son como constantes reutilizables.
+   Se definen en :root para que sean accesibles en cualquier parte del archivo.
+   Para usarlas se escribe: var(--nombre-variable)
+============================================================================= */
+:root {
+  /* --- Tipografia --- */
+  --font-title: "Space Grotesk", sans-serif; /* Fuente para titulos grandes */
+  --font-body: "Sora", sans-serif;           /* Fuente para texto general */
+
+  /* --- Colores de fondo (modo claro) --- */
+  --bg: #f5f7fa;       /* Fondo principal de la pagina */
+  --bg-elev: #ffffff;  /* Fondo de elementos elevados (cards, paneles) */
+
+  /* --- Colores de texto --- */
+  --text: #1a202c;           /* Texto principal (casi negro) */
+  --text-secondary: #4a5568; /* Texto secundario (gris medio) */
+  --text-muted: #718096;     /* Texto poco importante (gris claro) */
+
+  /* --- Colores de acento (azul = accion principal) --- */
+  --accent: #2563eb;       /* Color principal de botones y links activos */
+  --accent-dark: #1d4ed8;  /* Version mas oscura, usada en hover */
+  --accent-light: #3b82f6; /* Version mas clara, usada en bordes y gradientes */
+  --accent-2: #059669;     /* Color secundario (verde, para botones .alt) */
+
+  /* --- Estados del sistema --- */
+  --success: #10b981; /* Verde para confirmaciones */
+  --warning: #f59e0b; /* Amarillo para advertencias */
+  --error: #ef4444;   /* Rojo para errores */
+
+  /* --- Bordes y lineas --- */
+  --line: #e2e8f0;        /* Color principal de bordes */
+  --line-subtle: #f1f5f9; /* Fondo levemente diferenciado, para hover suave */
+
+  /* --- Sombras (del nivel mas leve al mas profundo) --- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 10px 20px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.15);
+
+  /* --- Radios de borde (para esquinas redondeadas) --- */
+  --radius-sm: 6px;   /* Leve (inputs) */
+  --radius-md: 10px;  /* Medio (botones) */
+  --radius-lg: 16px;  /* Grande (cards, paneles) */
+
+  /* --- Espaciado uniforme (basado en multiplos de 0.25rem) --- */
+  --spacing-xs: 0.25rem; /* 4px  */
+  --spacing-sm: 0.5rem;  /* 8px  */
+  --spacing-md: 1rem;    /* 16px */
+  --spacing-lg: 1.5rem;  /* 24px */
+  --spacing-xl: 2rem;    /* 32px */
+
+  /* --- Tiempos de transicion / animacion --- */
+  --transition-fast: 0.15s ease;   /* Para micro-interacciones rapidas */
+  --transition-base: 0.2s ease;    /* Transicion estandar */
+  --transition-smooth: 0.3s ease;  /* Transiciones mas fluidas */
+}
+
+/* =============================================================================
+   MODO OSCURO
+   Cuando JS agrega la clase "dark" al body, estas variables sobreescriben
+   las del :root. El resto del CSS no cambia; solo cambian los valores.
+============================================================================= */
+body.dark {
+  --bg: #0f172a;       /* Fondo oscuro (azul noche) */
+  --bg-elev: #1e293b;  /* Cards/paneles en modo oscuro */
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-dark: #1d4ed8;
+  --accent-light: #60a5fa;
+  --accent-2: #10b981;
+  --line: #334155;
+  --line-subtle: #1e293b;
+  /* Sombras mas intensas porque el fondo es oscuro */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* =============================================================================
+   RESET Y BASE
+   box-sizing: border-box hace que padding y border se incluyan en el ancho
+   total del elemento, evitando calculos molestos.
+============================================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;     /* Sin margen exterior por defecto */
+  padding: 0;    /* Sin relleno interior por defecto */
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6; /* Espaciado entre lineas para mejor lectura */
+  /* Transicion suave cuando cambia el tema */
+  transition: background var(--transition-smooth), color var(--transition-smooth);
+  overflow-x: hidden; /* Evita scroll horizontal indeseado */
+}
+
+/* =============================================================================
+   FONDO ANIMADO (orbes decorativos)
+   .bg-orbs es el contenedor fijo que cubre toda la pantalla sin bloquear clicks.
+   .bg-orb son esferas individuales que "flotan" hacia arriba con CSS animation.
+============================================================================= */
+.bg-orbs {
+  position: fixed;    /* Se queda fijo aunque la pagina haga scroll */
+  inset: 0;           /* Atajo de top/right/bottom/left: 0 */
+  z-index: -1;        /* Por detras de todo el contenido */
+  overflow: hidden;
+  pointer-events: none; /* Los clicks "pasan a traves" sin interceptarse */
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;   /* Circulo perfecto */
+  filter: blur(60px);   /* Desenfoque para efecto suave de luz */
+  opacity: 0.06;        /* Muy transparente, solo decorativo */
+  animation: drift linear infinite;
+}
+
+/* Keyframes: define el movimiento de cada orbe de abajo hacia arriba */
+@keyframes drift {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-120vh) scale(1.1); /* sube 120% del viewport */
+  }
+}
+
+/* =============================================================================
+   HEADER (barra de navegacion superior)
+   "sticky" hace que se quede pegada al top al hacer scroll.
+   backdrop-filter crea el efecto de vidrio esmerilado.
+============================================================================= */
+.shell-header {
+  position: sticky; /* Se pega al top al scrollear */
+  top: 0;
+  z-index: 20; /* Por encima del contenido, pero debajo de modales */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--line);
+  /* color-mix mezcla bg-elev con transparente al 95% para ver el fondo */
+  background: color-mix(in srgb, var(--bg-elev) 95%, transparent);
+  backdrop-filter: blur(12px); /* Efecto de vidrio sobre el fondo */
+  box-shadow: var(--shadow-sm);
+}
+
+/* Logo/marca en el header */
+.brand {
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  transition: color var(--transition-base);
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+/* Links de navegacion */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent; /* Transparente para reservar espacio, sin saltar */
+  transition: all var(--transition-base);
+}
+
+.main-nav a:hover {
+  color: var(--accent);
+  background: var(--line-subtle);
+}
+
+/* Ruta activa (JS agrega .is-active al link de la seccion actual) */
+.main-nav a.is-active {
+  color: var(--accent);
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent-dark);
+}
+
+/* Boton para cambiar entre tema claro y oscuro */
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all var(--transition-base);
+  font-weight: 500;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--line-subtle);
+}
+
+.theme-toggle:active {
+  transform: scale(0.98); /* Efecto de "presionado" */
+}
+
+/* =============================================================================
+   LAYOUT PRINCIPAL
+   .app-shell centra el contenido y limita el ancho maximo.
+   .hero es la seccion de bienvenida con dos columnas.
+============================================================================= */
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;      /* Centrado horizontal automatico */
+  padding: var(--spacing-xl);
+}
+
+/* Grid de 2 columnas para la seccion hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr; /* columna izquierda mas ancha */
+  gap: var(--spacing-lg);
+}
+
+/* Estilo compartido por paneles, tarjetas y bloques de API */
+.panel,
+.card,
+.api-block {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+}
+
+.panel {
+  padding: var(--spacing-lg);
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* =============================================================================
+   TIPOGRAFIA Y TEXTO
+   clamp(min, preferido, max) escala el texto segun el ancho del viewport.
+   El gradiente en span usa background-clip para aplicar color al texto.
+============================================================================= */
+.hero-title {
+  margin: 0 0 var(--spacing-md) 0;
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 4vw, 3.2rem); /* Responsivo: min 2rem, max 3.2rem */
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em; /* Kerning negativo para titulos grandes */
+}
+
+/* El <span> dentro del titulo recibe color de gradiente */
+.hero-title span {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  -webkit-background-clip: text;   /* Safari / Chrome */
+  -webkit-text-fill-color: transparent;
+  background-clip: text;           /* Estandar moderno */
+}
+
+/* Texto con color apagado */
+.muted {
+  color: var(--text-muted);
+}
+
+/* Fila de chips estadisticos en la hero */
+.stats {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  flex-wrap: wrap; /* Si no caben en una fila, se parten en varias */
+}
+
+/* Etiqueta pequeña tipo "badge" (ej: "SPA sin recarga") */
+.chip {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg);
+  transition: all var(--transition-base);
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--line-subtle);
+}
+
+/* =============================================================================
+   SECCIONES Y FORMULARIOS
+   .section-head es la fila con titulo y contador de resultados.
+   Los inputs siguen un estilo unificado con foco accesible visible.
+============================================================================= */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: var(--spacing-xl) 0 var(--spacing-lg);
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+/* Contenedores de herramientas de filtro / formularios de admin */
+.project-tools,
+.admin-tools,
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+/* Herencia de fuente para que los controles usen la misma tipografia */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* Estilo base de campos de formulario */
+input,
+select,
+textarea {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.95rem;
+  transition: all var(--transition-base);
+}
+
+/* Estado de foco: anillo azul para accesibilidad */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* "glow" azul semitransparente */
+  background: var(--bg-elev);
+}
+
+/* Campo deshabilitado: menos opaco y cursor bloqueado */
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Boton principal */
+button {
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Hover con :not(:disabled) para no afectar botones deshabilitados */
+button:hover:not(:disabled) {
+  background: var(--accent-dark);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px); /* Se eleva levemente */
+}
+
+/* Al soltar el click vuelve a su posicion */
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Anillo de foco para navegacion por teclado */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Variante verde (para cancelar, acciones secundarias) */
+button.alt {
+  background: var(--accent-2);
+}
+
+button.alt:hover:not(:disabled) {
+  background: #059669;
+}
+
+/* Variante transparente con borde (para acciones menos relevantes) */
+button.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+button.ghost:hover:not(:disabled) {
+  background: var(--line-subtle);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =============================================================================
+   GRIDS Y TARJETAS
+   auto-fit + minmax crea una cuadricula que ajusta el numero de columnas
+   automaticamente segun el espacio disponible (sin media queries).
+   Las tarjetas empiezan ocultas y se revelan con la clase .is-visible.
+============================================================================= */
+.project-grid,
+.api-grid {
+  display: grid;
+  /* Crea tantas columnas de min 280px como quepan en el contenedor */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* Estado inicial de la tarjeta: invisible y desplazada hacia abajo */
+.card {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  transform: translateY(24px); /* Baja 24px del lugar final */
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease, box-shadow var(--transition-smooth);
+}
+
+/* Elementos con data-reveal= comienzan invisibles */
+[data-reveal] {
+  transform: translateY(20px);
+  opacity: 0;
+  /* cubic-bezier(0.34, 1.56, 0.64, 1) = efecto de "rebote" suave */
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+}
+
+.card h4,
+.card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Hover de tarjeta: se eleva y cambia borde */
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-6px);
+  border-color: var(--accent-light);
+}
+
+/* JS agrega .is-visible cuando el elemento entra en el viewport */
+.card.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+[data-reveal].is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* =============================================================================
+   PILLS, ACCIONES Y UTILIDADES
+   .pill = etiqueta de tecnologia (ej: "React", "Node.js")
+   .actions = fila de botones dentro de una tarjeta
+   .status = texto descriptivo pequeno debajo del contenido
+   .empty = placeholder cuando no hay resultados
+============================================================================= */
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+/* Etiqueta circular de tecnologia */
+.pill {
+  border: 1px solid var(--accent-light);
+  border-radius: 999px; /* Radio muy grande = siempre circular */
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  /* color-mix mezcla accent con transparente al 8% = muy sutil */
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  transition: all var(--transition-base);
+}
+
+.pill:hover {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.status {
+  margin: var(--spacing-md) 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Bloque de "sin resultados" con borde punteado */
+.empty {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* =============================================================================
+   RESPONSIVE
+   Los media queries adaptan el diseno a pantallas mas pequenas.
+   max-width: 900px = tablet / max-width: 640px = movil
+============================================================================= */
+
+/* En tablet: el hero pasa de 2 columnas a 1 */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* En movil: header se centra, grids se apilan, fuentes de formulario a 16px */
+@media (max-width: 640px) {
+  .shell-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .app-shell {
+    padding: var(--spacing-md);
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .project-grid,
+  .api-grid {
+    grid-template-columns: 1fr;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

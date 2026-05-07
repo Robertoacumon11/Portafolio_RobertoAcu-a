@@ -1,0 +1,9 @@
+# Entorno — NUNCA subir a Git
+.env
+
+# Dependencias
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,14 @@
+{
+  "name": "portafolio-roberto-acuna",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio interactivo SPA ejecutado con Node.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "pg": "^8.20.0"
+  }
+}

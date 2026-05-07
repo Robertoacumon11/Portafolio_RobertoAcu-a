@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos base del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Roberto Acuña</title>
+
+    <!-- Fuentes externas usadas por el proyecto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Capa visual de fondo animado (los orbes se crean desde JS) -->
+    <div class="bg-orbs" id="bgOrbs" aria-hidden="true"></div>
+
+    <!-- Header fijo: marca, navegacion SPA y boton de tema -->
+    <header class="shell-header">
+        <a class="brand" href="#home">Roberto Acuña</a>
+        <nav class="main-nav" aria-label="Principal">
+            <a href="#home" data-route="home">Inicio</a>
+            <a href="#projects" data-route="projects">Proyectos</a>
+            <a href="#admin" data-route="admin">Admin</a>
+        </nav>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar tema">Tema</button>
+    </header>
+
+    <!-- Contenedor donde el router renderiza cada vista -->
+    <main id="app" class="app-shell" aria-live="polite"></main>
+
+    <!-- Punto de entrada de toda la app (modulos ES) -->
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
